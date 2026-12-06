@@ -299,6 +299,13 @@
       el('p', { class: 'sub', text: 'The page recomputes this row as ' + fmtUsd(impliedOf(row)) + (impliedOf(row) === row.implied_value_usd ? ', the same number board.json carries.' : ', which differs from the board: the data would be stale.') + ' This is an estimate, not a price, and it claims no launch date.' })
     ));
     dialog.appendChild(el('section', null,
+      el('h3', { text: 'Farm plan' }),
+      el('ol', { class: 'steps' }, farmSteps(row).map(function (s) {
+        var at = s.indexOf(' Cost: ');
+        return el('li', null, el('span', { text: at >= 0 ? s.slice(0, at) : s }), el('span', { class: 'cost', text: at >= 0 ? s.slice(at + 1) : '' }));
+      }))
+    ));
+    dialog.appendChild(el('section', null,
       el('h3', { text: 'Farmer economics' }),
       el('div', { class: 'kv' },
         el('div', null, el('span', { text: 'Farmer gross' }), el('b', { text: fmtUsd(e.gross) })),
@@ -315,13 +322,6 @@
         el('tbody', null, sensRows)
       ),
       el('p', { class: 'sub', text: 'Gross = expected value x pool share x 1/2000 farmer share of the pool. FARM at net $150 or more, THIN at $0 or more, else SKIP.' })
-    ));
-    dialog.appendChild(el('section', null,
-      el('h3', { text: 'Farm plan' }),
-      el('ol', { class: 'steps' }, farmSteps(row).map(function (s) {
-        var at = s.indexOf(' Cost: ');
-        return el('li', null, el('span', { text: at >= 0 ? s.slice(0, at) : s }), el('span', { class: 'cost', text: at >= 0 ? s.slice(at + 1) : '' }));
-      }))
     ));
     if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
     else dialog.setAttribute('open', '');
